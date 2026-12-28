@@ -61,6 +61,9 @@ const ruleOwn = "this tool's own check on your records"
 // ICASApplies reports whether i-CAS Halal binds this shipment, with the line
 // that explains why or why not.
 func ICASApplies(home Home, p Product, m Market, ship Date) (bool, Line) {
+	if home == "" {
+		return false, Line{Status: Check, Says: "Whether i-CAS Halal applies cannot be told until your home country is set: it binds listed meat exported from India.", Rule: ruleICAS, Sourced: true}
+	}
 	if home != India {
 		return false, Line{Status: Info, Says: "i-CAS Halal is an Indian export rule and does not apply to a shipment from outside India.", Rule: ruleICAS, Sourced: true}
 	}

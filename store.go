@@ -47,9 +47,23 @@ func OpenStore(path string) (*Store, error) {
 		// An empty file is a cut-off one, not a new register. Opening it as new would hide the loss.
 		return nil, fmt.Errorf("the data file %s is empty: put your backup copy in its place, or delete the file to start a new register", absolute)
 	}
-	loaded := halal.New()
+	// "null", "{}" or another program's JSON is not a register: opened as a new
+	// one, the first save would write over it.
+	var top map[string]json.RawMessage
+	if err := json.Unmarshal(raw, &top); err != nil {
+		return nil, fmt.Errorf("the data file %s is not valid JSON (it may be cut off): %w; put your backup copy in its place", absolute, err)
+	}
+	for _, key := range []string{"settings", "certifiers", "products", "certificates", "markets"} {
+		if _, ok := top[key]; !ok {
+			return nil, fmt.Errorf("the data file %s is not a halal register (it has no %q): point -data at the right file, or move this one away to start a new register", absolute, key)
+		}
+	}
+	loaded := &halal.Register{}
 	if err := json.Unmarshal(raw, loaded); err != nil {
 		return nil, fmt.Errorf("the data file %s is not valid JSON: %w", absolute, err)
+	}
+	if h := loaded.Settings.Home; h != "" && h != halal.India && h != halal.Philippines {
+		return nil, fmt.Errorf("the data file %s is damaged: home country %q is not IN or PH", absolute, h)
 	}
 	loaded.Normalise()
 	s.register = loaded

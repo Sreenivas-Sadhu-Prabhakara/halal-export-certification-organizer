@@ -55,7 +55,10 @@ func TestFailedWriteChangesNothing(t *testing.T) {
 
 func call(t *testing.T, h http.Handler, method, url, body string) *httptest.ResponseRecorder {
 	t.Helper()
-	req := httptest.NewRequest(method, url, strings.NewReader(body))
+	req := httptest.NewRequest(method, "http://127.0.0.1"+url, strings.NewReader(body))
+	if method != http.MethodGet {
+		req.Header.Set("Content-Type", "application/json")
+	}
 	rec := httptest.NewRecorder()
 	h.ServeHTTP(rec, req)
 	return rec
@@ -68,7 +71,7 @@ func TestAPIRoundTripAndRestart(t *testing.T) {
 		t.Fatal(err)
 	}
 	ui, _ := fs.Sub(webFiles, "web")
-	h := NewServer(store, ui)
+	h := NewServer(store, ui, "127.0.0.1:0")
 
 	if rec := call(t, h, "PUT", "/api/settings", `{"exporter":"T","home":"IN","tiers":[30,90,60]}`); rec.Code != 200 {
 		t.Fatal(rec.Body.String())
@@ -116,5 +119,66 @@ func TestAPIRoundTripAndRestart(t *testing.T) {
 	})
 	if info, _ := os.Stat(path); info.Mode().Perm() != 0o600 {
 		t.Fatalf("data file mode %v", info.Mode().Perm())
+	}
+}
+
+// Review: "null", "{}" or another tool's JSON opened as a new register, and
+// the first save then wrote over the other program's file.
+func TestForeignJSONFileIsRefusedAndLeftAlone(t *testing.T) {
+	for name, body := range map[string]string{
+		"null":         "null",
+		"empty object": "{}",
+		"array":        "[]",
+		"other tool":   `{"format":"peza-boi-incentive-tracker-v1","certificates":[],"sales":[{"seq":1}]}`,
+		"bad home":     `{"settings":{"home":"XX"},"certifiers":[],"products":[],"certificates":[],"markets":[]}`,
+	} {
+		path := filepath.Join(t.TempDir(), "data.json")
+		if err := os.WriteFile(path, []byte(body), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := OpenStore(path); err == nil {
+			t.Errorf("%s file opened as a register", name)
+		}
+		if raw, _ := os.ReadFile(path); string(raw) != body {
+			t.Errorf("%s file was changed", name)
+		}
+	}
+}
+
+// Review: a cross-site form post could tick "I have checked these rules" for
+// a market, and a renamed host could read the whole register.
+func TestCrossSiteWritesAndForeignHostsRefused(t *testing.T) {
+	store, err := OpenStore(filepath.Join(t.TempDir(), "data.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	ui, _ := fs.Sub(webFiles, "web")
+	h := NewServer(store, ui, "127.0.0.1:20465")
+	req := httptest.NewRequest("POST", "http://127.0.0.1:20465/api/market/confirm?name=Oman", strings.NewReader("x=1"))
+	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+	rec := httptest.NewRecorder()
+	h.ServeHTTP(rec, req)
+	if rec.Code != http.StatusUnsupportedMediaType {
+		t.Fatalf("form post answered %d", rec.Code)
+	}
+	store.Read(func(r *halal.Register) {
+		if m, _ := r.Market("Oman"); !m.ConfirmedOn.Zero() {
+			t.Fatal("a form post confirmed a market")
+		}
+	})
+	req = httptest.NewRequest("GET", "http://evil.example:20465/api/state", nil)
+	rec = httptest.NewRecorder()
+	h.ServeHTTP(rec, req)
+	if rec.Code != http.StatusForbidden {
+		t.Fatalf("foreign host answered %d", rec.Code)
+	}
+}
+
+// Review: after a certificate was corrected, the earlier "Your records line
+// up" verdict stayed on the ship tab until the check was run again.
+func TestUIClearsAnswersWhenRecordsChange(t *testing.T) {
+	js, _ := webFiles.ReadFile("web/assets/app.js")
+	if !strings.Contains(string(js), `clear(byId("s-answer")); clear(byId("b-body"));`) {
+		t.Error("load() leaves the previous verdict and bundle on screen")
 	}
 }

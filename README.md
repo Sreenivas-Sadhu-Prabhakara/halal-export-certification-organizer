@@ -39,7 +39,7 @@ Go 1.25+, standard library only. It binds to loopback.
 
 ## Data and privacy
 
-One JSON file at `-data`, written atomically with mode 0600, so only your user account on this machine (and an administrator) can read it. It holds certificate numbers, certifier names, plant names and file locations. No certificate is uploaded. The tool makes no outbound network call. An empty or cut-off data file is refused with a message rather than opened as an empty register. Bundle CSV filenames carry only the market and the date.
+One JSON file at `-data`, written atomically with mode 0600, so only your user account on this machine (and an administrator) can read it. It holds certificate numbers, certifier names, plant names and file locations. No certificate is uploaded. The tool makes no outbound network call. An empty or cut-off data file, or one that is not this tool's register (`null`, `{}`, another program's JSON), is refused with a message rather than opened as an empty register and saved over. The server answers only loopback host names (or the exact address you bind to), and every write must be sent as JSON, so a page on another website cannot read the register or change it. Bundle CSV filenames carry only the market and the date.
 
 ## Scope and accuracy: what it does NOT do
 

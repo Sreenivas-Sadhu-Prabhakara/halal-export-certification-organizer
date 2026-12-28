@@ -47,7 +47,8 @@ func (r *Register) Reminders(asOf Date) []Reminder {
 			add("accreditation", cf.Name+"'s accreditation by "+cf.Accreditation.Body+" ends", cf.ID, cf.Accreditation.ValidUntil)
 		}
 		for _, rec := range cf.Recognitions {
-			add("recognition", cf.Name+"'s acceptance for "+rec.Market+" ("+rec.By+") ends", cf.ID, rec.ValidUntil)
+			// the market is part of the ref: two markets ending on one day must not share a calendar UID
+			add("recognition", cf.Name+"'s acceptance for "+rec.Market+" ("+rec.By+") ends", cf.ID+"-"+Key(rec.Market), rec.ValidUntil)
 		}
 	}
 	order := map[string]int{"overdue": 0, "missing": 1, "urgent": 2, "soon": 3, "later": 4}

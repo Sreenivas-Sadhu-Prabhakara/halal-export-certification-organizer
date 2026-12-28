@@ -50,7 +50,7 @@ func run(addr, data string) error {
 		return fmt.Errorf("could not listen on %s: %w", addr, err)
 	}
 	server := &http.Server{
-		Handler:           NewServer(store, ui),
+		Handler:           NewServer(store, ui, listener.Addr().String()),
 		ReadHeaderTimeout: 10 * time.Second,
 		ReadTimeout:       30 * time.Second,
 		WriteTimeout:      60 * time.Second,

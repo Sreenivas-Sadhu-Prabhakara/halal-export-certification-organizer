@@ -30,7 +30,8 @@
   }
   function api(method, path, body) {
     var options = { method: method, headers: {} };
-    if (body !== undefined) { options.headers["Content-Type"] = "application/json"; options.body = JSON.stringify(body); }
+    // every write is JSON, even one with nothing to send: the server refuses anything else
+    if (method !== "GET") { options.headers["Content-Type"] = "application/json"; options.body = JSON.stringify(body === undefined ? {} : body); }
     return fetch(path, options).then(function (response) {
       return response.json().then(function (payload) {
         if (!response.ok) throw new Error((payload && payload.error) || ("the tool returned " + response.status));
@@ -85,6 +86,8 @@
   function load() {
     return api("GET", "api/state").then(function (s) {
       state = s;
+      // an answer drawn from the records before this change must not stay on screen
+      clear(byId("s-answer")); clear(byId("b-body")); byId("b-csv").hidden = true; byId("b-print").hidden = true;
       byId("data-file").textContent = s.dataFile;
       byId("data-file-full").textContent = s.dataFile;
       var products = s.products.map(function (p) { return { value: p.id, label: p.name }; });

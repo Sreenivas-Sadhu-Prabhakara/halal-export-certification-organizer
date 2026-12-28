@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"io"
 	"io/fs"
+	"net"
 	"net/http"
 	"regexp"
 	"strings"
@@ -20,11 +21,12 @@ type Server struct {
 	store *Store
 	ui    fs.FS
 	mux   *http.ServeMux
+	host  string // the address it listens on, also accepted as a Host header
 }
 
 // NewServer builds the router.
-func NewServer(store *Store, ui fs.FS) *Server {
-	s := &Server{store: store, ui: ui, mux: http.NewServeMux()}
+func NewServer(store *Store, ui fs.FS, listenAddr string) *Server {
+	s := &Server{store: store, ui: ui, mux: http.NewServeMux(), host: listenAddr}
 	s.mux.Handle("GET /", http.FileServerFS(ui))
 	s.mux.HandleFunc("GET /api/state", s.state)
 	s.mux.HandleFunc("GET /api/check", s.check)
@@ -47,7 +49,30 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("X-Content-Type-Options", "nosniff")
 	w.Header().Set("Referrer-Policy", "no-referrer")
 	w.Header().Set("Cache-Control", "no-store")
+	// A page on another site must not reach the register through a renamed host
+	// (DNS rebinding) or a plain form post: a write must be JSON, which a
+	// cross-site form cannot send without a preflight this server never answers.
+	if !s.hostAllowed(r.Host) {
+		writeError(w, http.StatusForbidden, fmt.Errorf("host %q is not this tool's address", r.Host))
+		return
+	}
+	if r.Method != http.MethodGet && r.Method != http.MethodHead &&
+		!strings.HasPrefix(r.Header.Get("Content-Type"), "application/json") {
+		writeError(w, http.StatusUnsupportedMediaType, fmt.Errorf("send JSON"))
+		return
+	}
 	s.mux.ServeHTTP(w, r)
+}
+
+func (s *Server) hostAllowed(h string) bool {
+	if h == s.host {
+		return true
+	}
+	name, _, err := net.SplitHostPort(h)
+	if err != nil {
+		name = h
+	}
+	return name == "127.0.0.1" || name == "localhost" || name == "::1"
 }
 
 // ---------- reads ----------

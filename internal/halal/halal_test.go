@@ -301,8 +301,41 @@ func TestUnconfirmedMarketIsCheckAndEditUnconfirms(t *testing.T) {
 func TestHomeNotSetIsCheck(t *testing.T) {
 	f := setup(t, India)
 	_ = f.r.PutSettings(Settings{})
-	if v := eval(t, f, "United Arab Emirates", "2027-01-10", "2027-01-10"); v.Status != Check {
+	v := eval(t, f, "United Arab Emirates", "2027-01-10", "2027-01-10")
+	if v.Status != Check {
 		t.Fatalf("got %s", v.Status)
+	}
+	// Review: with no home set it said i-CAS "does not apply to a shipment from outside India".
+	for _, l := range v.Lines {
+		if strings.Contains(l.Says, "outside India") {
+			t.Fatalf("home unknown, yet: %s", l.Says)
+		}
+	}
+	if !has(v, Check, "cannot be told until your home country is set") {
+		t.Fatalf("%+v", v.Lines)
+	}
+}
+
+// Review: a certifier accepted in two markets until the same day gave both
+// calendar events one UID, so importing the .ics kept only one of them.
+func TestICSRecognitionsEndingOnOneDayKeepTheirOwnEvent(t *testing.T) {
+	f := setup(t, India) // the fixture's recognitions all end on 2027-12-31
+	var buf bytes.Buffer
+	if err := WriteICS(&buf, f.r.Reminders(MustDate("2026-12-29")), f.r.Settings.Tiers, MustDate("2026-12-29")); err != nil {
+		t.Fatal(err)
+	}
+	uids := map[string]bool{}
+	unfolded := strings.ReplaceAll(buf.String(), "\r\n ", "")
+	for _, l := range strings.Split(unfolded, "\r\n") {
+		if strings.HasPrefix(l, "UID:") {
+			if uids[l] {
+				t.Fatalf("two events share %s", l)
+			}
+			uids[l] = true
+		}
+	}
+	if len(uids) != 2+1+6 { // certificate expiry, plant audit, accreditation, six recognitions
+		t.Fatalf("%d events", len(uids))
 	}
 }
 
