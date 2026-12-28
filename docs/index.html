@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Halal Export Certification Organizer · Open MSME</title>
+<meta name="description" content="A free, offline tool for food and consumables exporters in India and the Philippines that tracks halal certificate scope and validity per product and market, reminds you of plant audits and renewals, and assembles the halal document bundle for a shipment.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Halal Export Organizer <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Export · India and the Philippines</p>
+    <h1>Halal export certification organizer</h1>
+    <p class="lede">A halal certificate that lapses, or a certifier the destination does not accept, can cost you a market. This tool keeps your certificates, certifiers, products and markets in one local register. It checks a shipment against the dates it leaves and arrives, and it assembles the document index your buyer asks for.</p>
+    <div class="who">
+      <span class="pill">Meat, food and consumables exporters</span>
+      <span class="pill reg">i-CAS Halal (DGFT) · RA 10817 · BPJPH</span>
+      <span class="pill">One binary, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>What it does</h2>
+    <p><strong>It answers one question per shipment.</strong> Does your record support shipping this product, as halal, to this market, leaving on one date and arriving on another? To read clear, every one of these must hold:</p>
+    <ul>
+      <li>a certificate lists the product in its scope, and is valid from departure through arrival (the expiry day itself counts as valid);</li>
+      <li>the certificate is not limited to other markets;</li>
+      <li>the destination is recorded as accepting the certifier, with an end date after arrival;</li>
+      <li>the certifier's home accreditation is current: the Philippine Accreditation Bureau for a Philippine exporter, or NABCB under i-CAS Halal where that scheme applies;</li>
+      <li>the next plant audit was not due before departure;</li>
+      <li>you have confirmed the tool's rules for that market.</li>
+    </ul>
+    <p>Each line of the answer names the rule it comes from. Lines that are only this tool's own check on your records are marked as such. A clear answer means your records line up. It does not certify anything.</p>
+    <p><strong>It tracks scope and validity per product and market.</strong> Each product sits against every market it is sold to.</p>
+    <p><strong>It reminds you.</strong> Certificate end dates, plant audits, accreditations and recognitions are listed soonest first, at tiers you set (90, 60 and 30 days by default, this tool's own convention). A date nobody recorded is listed too. You can download the list as a calendar file to import yourself. Nothing is sent.</p>
+    <p><strong>It assembles the bundle.</strong> For the products going together to one market it lists each certificate, audit report, accreditation and recognition, plus the extra documents you list for that market. Each one shows its status and where you keep the file. A bundle with a gap is stamped INCOMPLETE. One with a point still to confirm is stamped DRAFT. You can print it or download it as CSV.</p>
+
+    <h2>Who it's for</h2>
+    <p>Food and consumables exporters in India and the Philippines selling into Muslim-majority markets such as the Gulf states, Malaysia and Indonesia. It suits those without a compliance team, where one person keeps the certificates, books the audits and answers the buyer.</p>
+
+    <h2>The rules it implements</h2>
+    <h3>India: i-CAS Halal, for meat only</h3>
+    <p>Under the <strong>India Conformity Assessment Scheme (i-CAS) Halal</strong>, specified meat and meat products exported as halal to listed countries need certification from a NABCB-accredited body. The scheme was set up by <strong>DGFT Notification 34/2024-25</strong> (1 October 2024, 15 countries). <strong>Notification 59/2025-26</strong> (9 February 2026) added 20 countries, in force two weeks later on 23 February 2026, except Egypt. <strong>Notification 48/2026-27</strong> moved Egypt's start to 9 February 2027. The tool stores a start date per country. It applies i-CAS only to a product you have marked as one of the specified meat products, going to a listed country, on or after that country's date. For any other product it says that halal certification depends on the buyer and the destination country. <strong>It is not a rule for all food.</strong></p>
+    <h3>Philippines: RA 10817</h3>
+    <p>Under the <strong>Philippine Halal Export Development and Promotion Act of 2016 (Republic Act No. 10817)</strong>, goods exported as halal need certification by a halal body accredited by the Philippine Accreditation Bureau. Halal certification for the home market is voluntary. The tool checks the PAB accreditation date separately from the destination's acceptance, because those are two different facts.</p>
+    <h3>Indonesia: BPJPH, check with your importer</h3>
+    <p>Indonesia's halal regime for imports is run by <strong>BPJPH</strong>. Government Regulation 40 of 2026 is reported to move the mandatory start for imported food and drink to October 2028; we did not see the regulation itself. The tool shows 18 October 2028 as an editable date marked "check again". It never gives Indonesia a firm pass or fail: every Indonesian shipment reads "confirm with your importer".</p>
+    <h3>Every market rule is yours to confirm</h3>
+    <p>The 35 i-CAS countries and their dates are seeded from the sources above, and every seeded market starts <em>not confirmed</em>. Until you confirm a market, nothing for it reads clear. Editing any of its rules clears the confirmation. The country names and dates came from secondary reports of the notifications, so check them against the gazette before you rely on them.</p>
+
+    <h2>Worked example (made up)</h2>
+    <p>An Indian exporter ships frozen boneless buffalo meat, an i-CAS meat product. The certificate runs to 31 March 2027 and the next audit is due on 15 March 2027. The certifier is NABCB-accredited to 30 June 2028, accepted for the UAE to 31 December 2027, and listed for Malaysia only to 28 February 2027.</p>
+    <ul>
+      <li><strong>UAE, leaving 10 March, arriving 28 March.</strong> Clear. i-CAS applies (the UAE is listed from 16 October 2024), the certificate covers both dates, and the audit is not yet due.</li>
+      <li><strong>Malaysia, leaving 10 March, arriving 20 March.</strong> Gap. The certifier's Malaysian listing ended on 28 February, before arrival.</li>
+      <li><strong>UAE, leaving 20 March, arriving 2 April.</strong> Gap, because the certificate expires on 31 March while the goods are at sea. It is also a point to check, because the plant audit was due on 15 March, before departure: ask the certifier whether the certificate still stands.</li>
+      <li><strong>Reminders as of 29 December 2026.</strong> The Malaysia listing has 61 days left, the audit 76 and the certificate 92 (just outside the 90-day tier).</li>
+    </ul>
+
+    <h2>Install &amp; run</h2>
+    <p>One binary, nothing outside the Go standard library. With Go 1.25 or later:</p>
+    <pre tabindex="0">go build -o halal-export-certification-organizer .
+./halal-export-certification-organizer
+# choose another port or data file
+./halal-export-certification-organizer -addr 127.0.0.1:8137 -data ~/halal.json
+# tests
+go test ./...</pre>
+    <p>Then open <code>http://127.0.0.1:8080/</code>. It binds to loopback only. Set your home country under Data &amp; settings first, then add certifiers, products and certificates, and confirm the markets you ship to.</p>
+
+    <h2>What it stores</h2>
+    <p>One JSON file at the <code>-data</code> path, written atomically with owner-only permissions. A file that is empty or cut off is refused with a message, not opened as an empty register. No certificate is uploaded: each record holds a note of where you keep the paper. The tool makes no outbound network call of any kind.</p>
+
+    <h2>Related tools</h2>
+    <p>The rest of the export paperwork: <a href="https://sreenivas-sadhu-prabhakara.github.io/one-entry-export-document-set/">One-Entry Export Document Set</a>, <a href="https://sreenivas-sadhu-prabhakara.github.io/hs-ahtn-code-finder/">HS &amp; AHTN Code Finder</a>, <a href="https://sreenivas-sadhu-prabhakara.github.io/first-export-onboarding-wizard-ph/">First-Export Onboarding Wizard</a>.</p>
+
+    <div class="note">
+      <p><strong>What this tool does not do.</strong> It certifies nothing and makes no one compliant. It does not know which products the DGFT notifications specify: you mark them. It does not know which foreign bodies JAKIM, BPJPH or a Gulf authority recognise: you record that, with the evidence. The bundle is this tool's own working layout, not a prescribed form. It knows only what you typed: a certificate you did not add cannot appear. Confirm every rule and date with your certifier, your buyer and the authority concerned before you ship.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

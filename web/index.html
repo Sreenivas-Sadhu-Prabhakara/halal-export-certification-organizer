@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>Halal Export Certification Organizer · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Halal Export Organizer <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where your register is stored"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Export · India and the Philippines</p>
+    <h1>Halal export certification organizer</h1>
+    <p class="lede">Keep every halal certificate, the certifier behind it, the products in its scope and the markets that accept it in one register. Check a shipment against the dates it leaves and arrives, get reminders before certificates, plant audits and recognitions run out, and assemble the document index for the buyer.</p>
+    <div class="who">
+      <span class="pill">Food and consumables exporters</span>
+      <span class="pill reg">i-CAS Halal (DGFT) · RA 10817 · BPJPH</span>
+      <span class="pill">Runs on your machine</span>
+    </div>
+  </section>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="ship" aria-pressed="true">Can I ship this?</button>
+    <button type="button" data-tab="matrix" aria-pressed="false">Scope &amp; validity</button>
+    <button type="button" data-tab="reminders" aria-pressed="false">Reminders</button>
+    <button type="button" data-tab="bundle" aria-pressed="false">Document bundle</button>
+    <button type="button" data-tab="certificates" aria-pressed="false">Certificates</button>
+    <button type="button" data-tab="certifiers" aria-pressed="false">Certifiers</button>
+    <button type="button" data-tab="products" aria-pressed="false">Products</button>
+    <button type="button" data-tab="markets" aria-pressed="false">Markets &amp; rules</button>
+    <button type="button" data-tab="data" aria-pressed="false">Data &amp; settings</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- ship check -->
+  <section class="card panel" id="panel-ship">
+    <h2>Does your record support this shipment?</h2>
+    <p class="hint">Pick a product and a destination and give the dates the goods leave and arrive. Every line below says which rule it comes from. A clear answer means your records line up. It does not mean anyone has certified the shipment.</p>
+    <div class="row2">
+      <div class="field"><label for="s-product">Product</label><select id="s-product"></select></div>
+      <div class="field"><label for="s-market">Destination market</label><select id="s-market"></select></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="s-ship">Leaves on</label><div class="inp"><input type="date" id="s-ship"></div></div>
+      <div class="field"><label for="s-arrive">Arrives on <span class="hint">leave empty if the same day</span></label><div class="inp"><input type="date" id="s-arrive"></div></div>
+    </div>
+    <div class="btnrow"><button class="btn primary" type="button" id="s-run">Check this shipment</button></div>
+    <div id="s-answer"></div>
+  </section>
+
+  <!-- matrix -->
+  <section class="card panel" id="panel-matrix" hidden>
+    <h2>Every product against every market it is sold to</h2>
+    <div class="row2">
+      <div class="field"><label for="m-asof">As of <span class="hint">empty means today</span></label><div class="inp"><input type="date" id="m-asof"></div></div>
+    </div>
+    <div class="btnrow"><button class="btn primary" type="button" id="m-run">Show</button></div>
+    <div id="m-body"></div>
+    <p class="note">This judges each pair as if the goods left and arrived on the same day. Use <strong>Can I ship this?</strong> for a real voyage: a certificate that runs out while the goods are at sea is a gap there.</p>
+  </section>
+
+  <!-- reminders -->
+  <section class="card panel" id="panel-reminders" hidden>
+    <h2>Dates coming up</h2>
+    <p class="hint">Certificate end dates, plant audits, certifier accreditations and market recognitions, soonest first. A date with nothing recorded is listed too, because a date nobody typed in cannot be relied on. Each date is valid through the whole of its day.</p>
+    <div class="counts" id="r-counts"></div>
+    <div id="r-body"></div>
+    <div class="btnrow">
+      <a class="btn ghost" href="api/reminders.ics" download="halal-reminders.ics">Download for your calendar (.ics)</a>
+    </div>
+    <p class="note">The calendar file is for you to import into your own calendar app. It holds one event on each due date, with an alarm at each of your reminder tiers. Some calendar apps drop imported alarms, so check yours. This tool sends nothing: no email, no SMS, no notification.</p>
+  </section>
+
+  <!-- bundle -->
+  <section class="card panel" id="panel-bundle" hidden>
+    <h2>Halal documentation bundle for one shipment</h2>
+    <p class="hint">The products going together to one market. The bundle lists each document, what it is for, whether your records support it, and where you keep the file. It does not attach or upload anything.</p>
+    <div class="row2">
+      <div class="field"><label for="b-market">Destination market</label><select id="b-market"></select></div>
+      <div class="field"><label for="b-products">Products in the shipment <span class="hint">hold Ctrl or Cmd to choose several</span></label><select id="b-products" multiple size="4"></select></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="b-ship">Leaves on</label><div class="inp"><input type="date" id="b-ship"></div></div>
+      <div class="field"><label for="b-arrive">Arrives on</label><div class="inp"><input type="date" id="b-arrive"></div></div>
+    </div>
+    <div class="btnrow">
+      <button class="btn primary" type="button" id="b-run">Assemble</button>
+      <a class="btn ghost" id="b-csv" href="api/bundle.csv" hidden>Download the index (CSV)</a>
+      <button class="btn ghost" type="button" id="b-print" hidden>Print it</button>
+    </div>
+    <div id="b-body"></div>
+  </section>
+
+  <!-- certificates -->
+  <section class="card panel" id="panel-certificates" hidden>
+    <h2>Halal certificates</h2>
+    <div id="c-list"></div>
+    <h3 class="sub" id="c-title">Add a certificate</h3>
+    <form id="c-form" autocomplete="off">
+      <div class="row2">
+        <div class="field"><label for="c-number">Certificate number</label><div class="inp"><input type="text" id="c-number" required placeholder="as printed"></div></div>
+        <div class="field"><label for="c-certifier">Issued by</label><select id="c-certifier"></select></div>
+      </div>
+      <div class="field"><label for="c-plant">Plant <span class="hint">the site it was audited at</span></label><div class="inp"><input type="text" id="c-plant" placeholder="Unit 2, the address on the certificate"></div></div>
+      <div class="row2">
+        <div class="field"><label for="c-products">Products in its scope</label><select id="c-products" multiple size="5"></select></div>
+        <div class="field"><label for="c-markets">Markets the certificate is limited to <span class="hint">choose none if it names none</span></label><select id="c-markets" multiple size="5"></select></div>
+      </div>
+      <div class="toggles"><label for="c-icas"><input type="checkbox" id="c-icas"> Issued under i-CAS Halal</label></div>
+      <div class="row2">
+        <div class="field"><label for="c-issued">Issued on</label><div class="inp"><input type="date" id="c-issued"></div></div>
+        <div class="field"><label for="c-until">Valid until</label><div class="inp"><input type="date" id="c-until" required></div></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="c-lastaudit">Last plant audit</label><div class="inp"><input type="date" id="c-lastaudit"></div></div>
+        <div class="field"><label for="c-nextaudit">Next audit due <span class="hint">ask the certifier</span></label><div class="inp"><input type="date" id="c-nextaudit"></div></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="c-docref">Where the certificate is kept</label><div class="inp"><input type="text" id="c-docref" placeholder="halal/2027/certificate.pdf"></div></div>
+        <div class="field"><label for="c-auditref">Where the last audit report is kept</label><div class="inp"><input type="text" id="c-auditref" placeholder="halal/2027/audit-report.pdf"></div></div>
+      </div>
+      <div class="btnrow"><button class="btn primary" type="submit">Save certificate</button><button class="btn ghost" type="reset">Clear</button></div>
+    </form>
+  </section>
+
+  <!-- certifiers -->
+  <section class="card panel" id="panel-certifiers" hidden>
+    <h2>Halal certification bodies</h2>
+    <div id="f-list"></div>
+    <h3 class="sub" id="f-title">Add a certifier</h3>
+    <form id="f-form" autocomplete="off">
+      <div class="field"><label for="f-name">Name</label><div class="inp"><input type="text" id="f-name" required></div></div>
+      <h3 class="sub">Accreditation at home</h3>
+      <p class="hint">Philippine exporter: the Philippine Accreditation Bureau (RA 10817). Indian exporter of listed meat: NABCB under i-CAS Halal.</p>
+      <div class="row2">
+        <div class="field"><label for="f-accbody">Accredited by</label><div class="inp"><input type="text" id="f-accbody" placeholder="Philippine Accreditation Bureau, or NABCB"></div></div>
+        <div class="field"><label for="f-accuntil">Accreditation valid until</label><div class="inp"><input type="date" id="f-accuntil"></div></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="f-accref">Where the accreditation certificate is kept</label><div class="inp"><input type="text" id="f-accref"></div></div>
+        <div class="toggles"><label for="f-icas"><input type="checkbox" id="f-icas"> Accredited by NABCB under i-CAS Halal</label></div>
+      </div>
+      <h3 class="sub">Markets that accept this certifier</h3>
+      <p class="hint">One line per market, each with its own end date. Examples are a destination authority's list of recognised foreign bodies, or the importer's written acceptance. A market missing here is a gap for every product this body certifies.</p>
+      <div id="f-recs"></div>
+      <div class="btnrow"><button class="btn ghost" type="button" id="f-addrec">Add a market</button></div>
+      <div class="btnrow"><button class="btn primary" type="submit">Save certifier</button><button class="btn ghost" type="reset">Clear</button></div>
+    </form>
+  </section>
+
+  <!-- products -->
+  <section class="card panel" id="panel-products" hidden>
+    <h2>Products you ship as halal</h2>
+    <div id="p-alike"></div>
+    <div id="p-list"></div>
+    <h3 class="sub" id="p-title">Add a product</h3>
+    <form id="p-form" autocomplete="off">
+      <div class="field"><label for="p-name">Product name <span class="hint">as it appears on the certificate's scope</span></label><div class="inp"><input type="text" id="p-name" required placeholder="the name on your certificate"></div></div>
+      <div class="toggles"><label for="p-meat"><input type="checkbox" id="p-meat"> A meat or meat product named in the DGFT i-CAS notifications</label></div>
+      <div class="field"><label for="p-markets">Markets it is sold to</label><select id="p-markets" multiple size="6"></select></div>
+      <div class="btnrow"><button class="btn primary" type="submit">Save product</button><button class="btn ghost" type="reset">Clear</button></div>
+    </form>
+  </section>
+
+  <!-- markets -->
+  <section class="card panel" id="panel-markets" hidden>
+    <h2>Markets and the rules this tool reads them by</h2>
+    <p class="hint">The list starts with the 35 countries on India's i-CAS Halal list and their start dates, each sourced. Check them, then confirm each market you ship to. <strong>An unconfirmed market never reads clear, and editing any rule clears its confirmation.</strong></p>
+    <div id="k-list"></div>
+    <h3 class="sub" id="k-title">Add a market</h3>
+    <form id="k-form" autocomplete="off">
+      <div class="row2">
+        <div class="field"><label for="k-name">Country or market</label><div class="inp"><input type="text" id="k-name" required></div></div>
+        <div class="field"><label for="k-icas">i-CAS Halal applies from <span class="hint">empty: not on the list</span></label><div class="inp"><input type="date" id="k-icas"></div></div>
+      </div>
+      <div class="field"><label for="k-source">Source of the i-CAS date</label><div class="inp"><input type="text" id="k-source" placeholder="notification number, date and where you read it"></div></div>
+      <div class="row2">
+        <div class="field"><label for="k-auth">Who recognises halal bodies there</label><div class="inp"><input type="text" id="k-auth"></div></div>
+        <div class="field"><label for="k-import">Halal mandatory on imports from <span class="hint">shown only, never a pass or fail</span></label><div class="inp"><input type="date" id="k-import"></div></div>
+      </div>
+      <div class="toggles"><label for="k-importer"><input type="checkbox" id="k-importer"> Never read clear: always confirm with the importer</label></div>
+      <div class="field"><label for="k-note">Note</label><textarea id="k-note" rows="3"></textarea></div>
+      <div class="field"><label for="k-docs">Other documents the buyer or customs asks for <span class="hint">one per line, added to every bundle for this market</span></label><textarea id="k-docs" rows="4" placeholder="one document per line"></textarea></div>
+      <div class="btnrow"><button class="btn primary" type="submit">Save market</button><button class="btn ghost" type="reset">Clear</button></div>
+    </form>
+  </section>
+
+  <!-- data -->
+  <section class="card panel" id="panel-data" hidden>
+    <h2>Data and settings</h2>
+    <div class="row2">
+      <div class="field"><label for="d-exporter">Exporter name <span class="hint">printed on the bundle</span></label><div class="inp"><input type="text" id="d-exporter"></div></div>
+      <div class="field"><label for="d-home">You export from</label>
+        <select id="d-home">
+          <option value="">Not set</option>
+          <option value="IN">India</option>
+          <option value="PH">Philippines</option>
+        </select>
+      </div>
+    </div>
+    <h3 class="sub">Reminder tiers</h3>
+    <p class="hint">Days before each date. The defaults of 90, 60 and 30 are this tool's own convention, not any authority's: a renewal audit has to be booked well ahead.</p>
+    <div class="row3">
+      <div class="field"><label for="d-t1">First</label><div class="inp has-suf"><input type="number" id="d-t1" min="1" max="730" step="1"><span class="suf">days</span></div></div>
+      <div class="field"><label for="d-t2">Second</label><div class="inp has-suf"><input type="number" id="d-t2" min="1" max="730" step="1"><span class="suf">days</span></div></div>
+      <div class="field"><label for="d-t3">Last</label><div class="inp has-suf"><input type="number" id="d-t3" min="1" max="730" step="1"><span class="suf">days</span></div></div>
+    </div>
+    <div class="btnrow"><button class="btn primary" type="button" id="d-save">Save settings</button></div>
+
+    <h3 class="sub">Where your data lives</h3>
+    <p class="hint">Everything is in one JSON file, readable only by your user account on this machine. Back it up by copying that file. No certificate is uploaded: each record holds a note of where you keep the paper.</p>
+    <pre tabindex="0" id="data-file-full"></pre>
+
+    <h3 class="sub">Related Open MSME tools</h3>
+    <p class="hint">The rest of the export paperwork belongs to these. The addresses are plain text to copy into your browser. This tool makes no outbound request.</p>
+    <pre tabindex="0">One-Entry Export Document Set        https://sreenivas-sadhu-prabhakara.github.io/one-entry-export-document-set/
+HS &amp; AHTN Code Finder                https://sreenivas-sadhu-prabhakara.github.io/hs-ahtn-code-finder/
+First-Export Onboarding Wizard       https://sreenivas-sadhu-prabhakara.github.io/first-export-onboarding-wizard-ph/
+Phytosanitary &amp; Fumigation Organizer https://sreenivas-sadhu-prabhakara.github.io/phytosanitary-fumigation-organizer/</pre>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span>No network access. No accounts. Your register stays on this machine.</span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

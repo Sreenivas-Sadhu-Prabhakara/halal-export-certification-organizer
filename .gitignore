@@ -1,0 +1,12 @@
+# the built binary
+/halal-export-certification-organizer
+/halal-export-certification-organizer.exe
+
+# the register: the exporter's certificates and suppliers, never commit it
+*-data.json
+*-data.json.tmp-*
+
+# scratch
+.tmp/
+.DS_Store
+*.swp
